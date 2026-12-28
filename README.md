@@ -29,14 +29,10 @@ Karmaşık bir problemi parçalara ayırıp sade ve çalışan bir çözüme dö
   </tr>
 </table>
 
-### Katkılarım
+### Küçük bir mola 🐍
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/4hmett/4hmett/output/yilan-koyu.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/4hmett/4hmett/output/yilan-acik.svg">
-    <img src="https://raw.githubusercontent.com/4hmett/4hmett/output/yilan-koyu.svg" width="100%" alt="GitHub katkı karelerimi yiyen yılan animasyonu">
-  </picture>
+  <img src="./assets/yilan.svg" width="100%" alt="Tahtada gezip renkli yemleri yiyerek uzayan yılan animasyonu">
 </p>
 
 ### Bana ulaş
