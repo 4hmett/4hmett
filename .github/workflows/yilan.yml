@@ -1,0 +1,31 @@
+# araclar/yilan.py değişince assets/yilan.svg görselini yeniden üretir
+name: Yilan gorseli
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - araclar/yilan.py
+      - .github/workflows/yilan.yml
+
+permissions:
+  contents: write
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Uret ve kaydet
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+          cd repo
+          python3 araclar/yilan.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/yilan.svg
+          git diff --cached --quiet || git commit -q -m "Yilan gorselini yeniden uret"
+          git push -q
