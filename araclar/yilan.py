@@ -16,7 +16,7 @@ YEMLER = [
     ("Node.js", "NodeJS-Dark", "#8cc84b", 22, 5),
     ("PostgreSQL", "PostgreSQL-Dark", "#6ea3d8", 14, 4),
     ("Unity", "Unity-Dark", "#cbd5e1", 9, 6),
-    ("bug çözüldü", None, "#f87171", 5, 5),
+    ("kahve molası", None, "#f0b27a", 5, 5),
 ]
 KOSELER = [(1, 1), (5, 1), (5, 3), (9, 3), (9, 0), (13, 0), (13, 2), (17, 2), (17, 0), (21, 0),
            (21, 3), (25, 3), (25, 1), (28, 1), (28, 6), (24, 6), (24, 5), (20, 5), (20, 7), (16, 7),
@@ -65,8 +65,8 @@ def anim(ad, zaman, deger, ek=""):
 
 def ikon(dosya, no):
     if not dosya:
-        return ('<g fill="none" stroke="#f87171" stroke-width="2.5" stroke-linecap="round"><path d="M-9-7l-6-4M-10 1h-7M-9 8l-6 5'
-                'M9-7l6-4M10 1h7M9 8l6 5M-4-11l-3-6M4-11l3-6"/><ellipse cy="1" rx="9.5" ry="12" fill="#7f1d1d"/><path d="M0-10v22"/></g>')
+        return ('<g fill="none" stroke="#f0b27a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'
+                '<path d="M8-1h3a5 5 0 0 1 0 10h-4M-6-8q-3-3 0-6M1-8q-3-3 0-6"/><path d="M-13-4h21v11a6 6 0 0 1-6 6h-9a6 6 0 0 1-6-6z" fill="#6b3f1d"/></g>')
     ham = urllib.request.urlopen(IKON + dosya + ".svg").read().decode()
     ic = re.search(r"<svg[^>]*>(.*)</svg>", ham, re.S)[1]
     ic = re.sub(r'\bid="', f'id="i{no}', ic).replace("url(#", f"url(#i{no}").replace('href="#', f'href="#i{no}')
@@ -113,7 +113,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 312" role="im
 <pattern id="izgara" width="30" height="30" y="57" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.4" fill="#2dd4bf" opacity=".2"/></pattern><clipPath id="kart"><rect width="900" height="312" rx="16"/></clipPath></defs>
 <g clip-path="url(#kart)"><rect width="900" height="312" fill="url(#zemin)"/><rect y="50" width="900" height="262" fill="url(#izgara)"/><rect width="900" height="48" fill="#0a111a" opacity=".75"/></g>
 <g font-family="{FONT}" font-size="18" font-weight="600"><circle cx="28" cy="27" r="6" fill="#f87171"/><circle cx="48" cy="27" r="6" fill="#fbbf24"/><circle cx="68" cy="27" r="6" fill="#4ade80"/>
-<text x="92" y="33" fill="#9fb0c3">$ ogren --hepsini</text><text x="450" y="33" fill="#5eead4" opacity="0">full stack tamamlandı ✓{anim("opacity", [0, anlar[7] + .01, .98], [0, 1, 0], KESIK)}</text><g fill="#e8eef7">{skor}</g></g>
+<text x="92" y="33" fill="#9fb0c3">ahmet@github: ~</text><text x="450" y="33" fill="#5eead4" opacity="0">full stack tamamlandı ✓{anim("opacity", [0, anlar[7] + .01, .98], [0, 1, 0], KESIK)}</text><g fill="#e8eef7">{skor}</g></g>
 <g font-family="{FONT}" font-size="17" fill="#5eead4" opacity=".16" text-anchor="middle">{kod}</g>
 {yemler}
 <g fill="none"><path id="yol" d="{yol}" stroke="url(#govde)" stroke-width="18" stroke-linecap="round" stroke-dasharray="84 {L - 84:.1f}" stroke-dashoffset="84">{anim("stroke-dasharray", zaman, [f"{b} {L - b:.1f}" for b in boy])}{anim("stroke-dashoffset", zaman, [round(b - z * L, 1) for b, z in zip(boy, zaman)])}</path>{seritler}</g>
